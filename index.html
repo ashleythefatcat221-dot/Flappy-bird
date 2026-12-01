@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Flappy Bird v6</title>
+<title>Flappy Bird v7</title>
 <style>
   :root {
     --page-bg: #1b2a3a;
@@ -344,8 +344,12 @@
   function restartGame() {
     reset();
     state = "ready";
-    clickCount = 0;       // popup pops up again after another 5 clicks
-    triggered = false;
+    // Only re-arm the popup if it already went off. Dying and restarting before
+    // that must NOT reset the count, or players who die quickly never reach 5 clicks.
+    if (triggered) {
+      clickCount = 0;     // popup pops up again after another 5 clicks
+      triggered = false;
+    }
     closePopup();
   }
   closeBtn.addEventListener("click", (e) => { e.stopPropagation(); closePopup(); closeBtn.blur(); });
